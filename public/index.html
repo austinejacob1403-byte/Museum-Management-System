@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic DB Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Main Navigation">
+            <div class="logo">
+                <h2>DB<span>Explorer</span></h2>
+            </div>
+            <nav>
+                <ul class="nav-links" id="sidebar-links">
+                    <!-- Dynamic Table Links Injected Here -->
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <header class="top-header">
+                <h1 id="current-table-title">Select a Table</h1>
+                <div class="header-actions">
+                    <button class="btn-primary" id="btn-add-record" style="display: none;">+ Add Record</button>
+                    <div class="user-profile">
+                        <div class="avatar"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Generic Table View -->
+            <section id="table-view" class="page-section active" style="display: none;">
+                <div class="table-container" style="overflow-x: auto;">
+                    <table id="dynamic-table">
+                        <thead>
+                            <tr id="dynamic-table-head">
+                                <!-- Headers injected here -->
+                            </tr>
+                        </thead>
+                        <tbody id="dynamic-table-body">
+                            <!-- Rows injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Loading/Welcome State -->
+            <section id="welcome-view" class="page-section active">
+                <div class="welcome-message">
+                    <h3>Welcome to your dynamic Museum Database.</h3>
+                    <p>Select a table from the sidebar to view or edit its records.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Dynamic Modal for Add Record -->
+    <div id="record-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Record</h2>
+                <button class="btn-close" id="btn-close-modal">&times;</button>
+            </div>
+            <form id="record-form">
+                <div class="form-grid" id="form-fields-container">
+                    <!-- Dynamic inputs injected here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn-primary btn-submit">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
